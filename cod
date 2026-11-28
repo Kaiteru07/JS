@@ -1,0 +1,170 @@
+#Задание 1 — isInteger(n)
+
+function isInteger(n) {
+    return typeof n === 'number' && Number.isFinite(n) && Math.trunc(n) === n;
+}
+
+#Задание 2 — even()
+
+function even() {
+    const result = [];
+    for (let i = 2; i <= 20; i += 2) {
+        result.push(i);
+    }
+    return result;
+}
+
+#Задание 3 — sumTo(n)
+
+function sumTo(n) {
+    let sum = 0;
+    for (let i = 1; i <= n; i++) {
+        sum += i;
+    }
+    return sum;
+}
+
+#Задание 4 — recSumTo(n)
+
+function recSumTo(n) {
+    if (n <= 0) {
+        return 0;
+    }
+    if (n === 1) {
+        return 1;
+    }
+    return n + recSumTo(n - 1);
+}
+
+#Задание 5 — factorial(n)
+
+function factorial(n) {
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+#Задание 6 — isBinary(n)
+
+function isBinary(n) {
+    if (typeof n !== 'number' || !Number.isInteger(n) || n <= 0) {
+        return false;
+    }
+    let current = n;
+    while (current > 1) {
+        if (current % 2 !== 0) {
+            return false;
+        }
+        current /= 2;
+    }
+    return true;
+}
+#Задание 7 — fibonacci(n)
+
+function fibonacci(n) {
+    if (n <= 0) {
+        return 0;
+    }
+    if (n === 1) {
+        return 1;
+    }
+    let prev2 = 0;
+    let prev1 = 1;
+    for (let i = 2; i <= n; i++) {
+        const current = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = current;
+    }
+    return prev1;
+}
+
+#Задание 8 — getOperationFn(initialValue, operatorFn)
+
+function getOperationFn(initialValue, operatorFn) {
+    let currentValue = initialValue;
+
+    return function (newValue) {
+        if (typeof operatorFn !== 'function') {
+            return initialValue;
+        }
+        currentValue = operatorFn(currentValue, newValue);
+        return currentValue;
+    };
+}
+
+#Задание 9 — sequence(start, step)
+
+
+function sequence(start = 0, step = 1) {
+    let current = start;
+    let isFirstCall = true;
+
+    return function () {
+        if (isFirstCall) {
+            isFirstCall = false;
+            return current;
+        }
+        current += step;
+        return current;
+    };
+}
+
+
+#Задание 10 — deepEqual(firstObject, secondObject)
+
+
+function deepEqual(firstObject, secondObject) {
+    if (Number.isNaN(firstObject) && Number.isNaN(secondObject)) {
+        return true;
+    }
+
+    if (firstObject === secondObject) {
+        return true;
+    }
+
+    if (
+        firstObject === null ||
+        secondObject === null ||
+        typeof firstObject !== 'object' ||
+        typeof secondObject !== 'object'
+    ) {
+        return false;
+    }
+
+    const firstIsArray = Array.isArray(firstObject);
+    const secondIsArray = Array.isArray(secondObject);
+    if (firstIsArray !== secondIsArray) {
+        return false;
+    }
+
+    if (firstIsArray && secondIsArray) {
+        if (firstObject.length !== secondObject.length) {
+            return false;
+        }
+        for (let i = 0; i < firstObject.length; i++) {
+            if (!deepEqual(firstObject[i], secondObject[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    const firstKeys = Object.keys(firstObject);
+    const secondKeys = Object.keys(secondObject);
+
+    if (firstKeys.length !== secondKeys.length) {
+        return false;
+    }
+
+    for (const key of firstKeys) {
+        if (!Object.prototype.hasOwnProperty.call(secondObject, key)) {
+            return false;
+        }
+        if (!deepEqual(firstObject[key], secondObject[key])) {
+            return false;
+        }
+    }
+
+    return true;
+}
